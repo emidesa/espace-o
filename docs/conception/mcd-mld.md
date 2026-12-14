@@ -37,7 +37,7 @@ Les noms des tables et des colonnes sont en anglais, comme le code (voir la sect
 | email | Adresse email | VARCHAR(180) | unique, obligatoire |
 | password | Empreinte du mot de passe | VARCHAR(255) | haché par le hasher Symfony, jamais en clair |
 | role | Rôle unique | VARCHAR(20) | `ROLE_USER`, `ROLE_MODERATOR`, `ROLE_ADMIN` |
-| comfort_level (user) | Niveau de l'utilisateur | TINYINT | 1 à 3, obligatoire |
+| comfort_level (user) | Niveau de l'utilisateur | SMALLINT UNSIGNED | 1 à 3 (CHECK), obligatoire |
 | is_verified / is_blocked | Email vérifié / compte bloqué | BOOLEAN | défaut faux |
 | cgu_accepted_at | Preuve du consentement | DATETIME | obligatoire |
 | last_login_at | Dernière connexion | DATETIME | nullable ; sert à supprimer les comptes inactifs |
@@ -45,18 +45,18 @@ Les noms des tables et des colonnes sont en anglais, comme le code (voir la sect
 | slug | Identifiant lisible dans les URL | VARCHAR(100) | unique |
 | illustration | Image de repli d'une catégorie | VARCHAR(255) | obligatoire |
 | question | Question posée pour un critère | VARCHAR(255) | obligatoire |
-| score | Score d'une option | TINYINT | 1 à 3 |
-| weight | Poids d'un critère dans une sous-catégorie | TINYINT | 1 à 3 |
+| score | Score d'une option | SMALLINT UNSIGNED | 1 à 3 (CHECK) |
+| weight | Poids d'un critère dans une sous-catégorie | SMALLINT UNSIGNED | 1 à 3 (CHECK) |
 | location | Coordonnées du lieu | POINT SRID 4326 | obligatoire, index spatial |
 | status (place, review, photos) | État de modération | VARCHAR(20) | `pending`, `approved`, `rejected` |
 | status (report) | État du signalement | VARCHAR(20) | `pending`, `processed`, `dismissed` |
 | refusal_reason | Motif d'un refus | VARCHAR(255) | obligatoire si `rejected` |
-| comfort_level (place) | Niveau calculé du lieu | TINYINT | 1 à 3, NULL = « À évaluer » |
+| comfort_level (place) | Niveau calculé du lieu | SMALLINT UNSIGNED | 1 à 3 (CHECK), NULL = « À évaluer » |
 | comfort_score | Score pondéré du lieu | DECIMAL(3,2) | 1,00 à 3,00, nullable |
 | review_count | Nombre d'avis visibles | INT UNSIGNED | défaut 0 |
 | criteria_review_count | Avis ayant répondu aux critères | INT UNSIGNED | défaut 0 ; « Peu d'avis » si < 5 |
 | average_rating | Moyenne des notes sur 5 | DECIMAL(3,2) | nullable |
-| rating | Note d'un avis | TINYINT | 1 à 5, obligatoire |
+| rating | Note d'un avis | SMALLINT UNSIGNED | 1 à 5 (CHECK), obligatoire |
 | comment (review) | Texte libre | VARCHAR(500) | nullable |
 | file_name | Nom de fichier aléatoire | VARCHAR(255) | unique |
 | reason (report) | Motif du signalement | VARCHAR(30) | `incorrect_information`, `closed_place`, `inappropriate_content`, `spam`, `other` |
@@ -186,7 +186,7 @@ Chaque clé étrangère est aussi indexée (MySQL le fait automatiquement).
 | Dates | suffixe `_at`, type `DATETIME` (immuable en PHP) | `added_at`, `last_login_at` |
 | Compteurs | suffixe `_count` | `review_count` |
 | Énumérations | `VARCHAR` en base, enum PHP *backed*, valeurs en `snake_case` | `pending`, `closed_place` |
-| Contraintes | `uniq_<table>_<objet>`, `idx_<table>_<objet>`, `chk_<table>_<objet>`, `fk_<table>_<colonne>` | `uniq_review_author_place` |
+| Contraintes | `uniq_<table>_<objet>`, `idx_<table>_<objet>`, `chk_<table>_<objet>` ; les clés étrangères gardent le nom généré par Doctrine | `uniq_review_author_place` |
 | Documentation, messages | français | |
 
 ## 6. Choix de conception
