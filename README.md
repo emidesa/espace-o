@@ -6,6 +6,7 @@ Plateforme communautaire pour trouver des lieux accessibles et partager son ress
 |---|---|
 | `api/` | API REST : Symfony 7.4 LTS, API Platform, Doctrine |
 | `docker/` | Images et configuration Docker |
+| `docs/` | Conception et exploitation |
 
 ## Prérequis
 
@@ -33,7 +34,18 @@ docker compose up -d --build
 
 # 4. Installer les dépendances PHP
 docker compose exec php composer install
+
+# 5. Base de test : même DATABASE_URL que api/.env.local
+grep '^DATABASE_URL=' api/.env.local > api/.env.test.local
+
+# 6. Créer le schéma et charger le jeu d'essai, puis lancer les tests
+docker compose exec php bin/console doctrine:migrations:migrate -n
+docker compose exec php bin/console doctrine:fixtures:load -n
+docker compose exec php bin/console doctrine:migrations:migrate -n --env=test
+docker compose exec php bin/phpunit
 ```
+
+L'application utilise un utilisateur MySQL dédié (pas root). Les détails, ainsi que la sauvegarde et la restauration, sont dans [docs/exploitation/base-de-donnees.md](docs/exploitation/base-de-donnees.md).
 
 ## Services
 

@@ -5,3 +5,6 @@
 .idea/
 .vscode/
 .DS_Store
+
+# Sauvegardes de la base (données, jamais versionnées)
+/backups/
