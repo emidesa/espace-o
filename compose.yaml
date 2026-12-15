@@ -34,6 +34,7 @@ services:
       - "3307:3306"                 # 3307 côté machine pour ne pas entrer en conflit avec un MySQL local
     volumes:
       - database_data:/var/lib/mysql   # les données survivent à l'arrêt des conteneurs
+      - ./docker/mysql/init:/docker-entrypoint-initdb.d   # fichiers SQL joués au premier démarrage
     healthcheck:
       test: ["CMD", "mysqladmin", "ping", "-h", "localhost"]
       interval: 5s
