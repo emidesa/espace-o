@@ -1,0 +1,203 @@
+/* Page d'inscription : maquette mobile adaptée au web (carte centrée) */
+
+.register {
+  min-height: 100vh;
+  padding-bottom: 48px;
+  background: linear-gradient(var(--color-primary) 0 260px, var(--color-background) 260px);
+}
+
+.register-header {
+  padding: 32px 16px 24px;
+  text-align: center;
+  color: #ffffff;
+}
+
+.register-brand {
+  margin: 8px 0 0;
+  font-size: 22px;
+  font-weight: 700;
+}
+
+.register-tagline {
+  margin: 0;
+  font-size: 13px;
+  opacity: 0.8;
+}
+
+.register-card {
+  max-width: 480px;
+  margin: 0 auto;
+  padding: 32px;
+  background: var(--color-surface);
+  border-radius: 24px;
+  box-shadow: 0 4px 24px rgba(0, 0, 0, 0.08);
+}
+
+.register-card h1 {
+  margin: 0;
+  font-size: 26px;
+}
+
+.register-subtitle {
+  margin: 0 0 16px;
+  font-size: 14px;
+  color: var(--color-text-secondary);
+}
+
+/* Champs de saisie */
+.field {
+  margin-bottom: 16px;
+}
+
+.field label {
+  display: block;
+  margin-bottom: 4px;
+  font-size: 14px;
+  color: var(--color-text-secondary);
+}
+
+.field input {
+  width: 100%;
+  padding: 12px 16px;
+  font: inherit;
+  border: 1px solid var(--color-border);
+  border-radius: 14px;
+}
+
+.field input:focus {
+  outline: 2px solid var(--color-primary);
+  border-color: transparent;
+}
+
+.password {
+  display: flex;
+  gap: 8px;
+}
+
+.password button {
+  padding: 0 12px;
+  font: inherit;
+  font-size: 13px;
+  color: var(--color-text-secondary);
+  background: none;
+  border: 1px solid var(--color-border);
+  border-radius: 14px;
+  cursor: pointer;
+}
+
+.field-error {
+  margin: 4px 0 0;
+  font-size: 13px;
+  color: #b3261e;
+}
+
+/* Choix du niveau : chaque niveau est une carte cliquable */
+.levels {
+  margin: 8px 0 16px;
+  padding: 0;
+  border: none;
+}
+
+.levels legend {
+  padding: 0;
+  font-size: 18px;
+  font-weight: 700;
+}
+
+.level {
+  display: flex;
+  gap: 12px;
+  margin-bottom: 12px;
+  padding: 18px;
+  border: 2px solid var(--color-border);
+  border-radius: 14px;
+  cursor: pointer;
+}
+
+/* Le bouton radio reste accessible au clavier, mais on affiche la carte à sa place */
+.level input {
+  position: absolute;
+  opacity: 0;
+}
+
+.level:has(input:focus-visible) {
+  outline: 2px solid var(--color-primary);
+}
+
+.level-number {
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: #f5f5f5;
+  font-weight: 600;
+}
+
+.level-title {
+  display: block;
+  font-size: 16px;
+  font-weight: 500;
+}
+
+.level-description {
+  display: block;
+  font-size: 13px;
+  color: var(--color-text-secondary);
+}
+
+.level-selected {
+  background: var(--color-primary-light);
+  border-color: var(--color-primary-light);
+}
+
+.level-selected .level-number {
+  background: var(--color-primary);
+  color: #ffffff;
+}
+
+.level-selected .level-title {
+  color: var(--color-primary);
+}
+
+/* Cases à cocher */
+.checkbox {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  margin-top: 12px;
+  font-size: 14px;
+}
+
+.checkbox input {
+  width: 18px;
+  height: 18px;
+  margin-top: 2px;
+  accent-color: var(--color-primary);
+}
+
+.checkbox strong {
+  color: var(--color-primary);
+}
+
+/* Bouton principal */
+.button-primary {
+  width: 100%;
+  margin-top: 24px;
+  padding: 14px;
+  font: inherit;
+  font-size: 18px;
+  font-weight: 600;
+  color: #ffffff;
+  background: var(--color-primary);
+  border: none;
+  border-radius: 16px;
+  cursor: pointer;
+}
+
+.button-primary:disabled {
+  opacity: 0.6;
+  cursor: wait;
+}
