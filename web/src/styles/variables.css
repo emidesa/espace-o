@@ -1,0 +1,27 @@
+/* Charte graphique (maquette Figma) */
+
+@font-face {
+  font-family: 'Baloo 2';
+  src: url('/fonts/baloo-2.woff2') format('woff2');
+  font-weight: 400 800;
+  font-display: swap;
+}
+
+:root {
+  /* Couleurs de la charte */
+  --color-primary: #d97757;        /* terracotta : boutons, éléments actifs */
+  --color-primary-light: #f2dbce;  /* terracotta clair */
+  --color-background: #faf8f5;     /* fond des pages */
+
+  /* Texte */
+  --color-text: #2d2d2d;           /* texte principal */
+  --color-text-secondary: #8b7d6b; /* texte secondaire */
+
+  /* Éléments d'interface */
+  --color-surface: #ffffff;        /* cartes, champs */
+  --color-border: #e5e7eb;         /* bordures */
+  --color-badge: #ede8e3;          /* fond du badge « Niveau » */
+
+  /* Police */
+  --font-family: 'Baloo 2', sans-serif;
+}

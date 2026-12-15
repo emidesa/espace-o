@@ -5,12 +5,14 @@ Plateforme communautaire pour trouver des lieux accessibles et partager son ress
 | Dossier | Contenu |
 |---|---|
 | `api/` | API REST : Symfony 7.4 LTS, API Platform, Doctrine |
+| `web/` | Application web : React, TypeScript, Vite |
 | `docker/` | Images et configuration Docker |
 | `docs/` | Conception et exploitation |
 
 ## Prérequis
 
 - Docker et Docker Compose
+- Node.js (pour l'application web)
 - Git
 
 ## Installation
@@ -43,6 +45,12 @@ docker compose exec php bin/console doctrine:migrations:migrate -n
 docker compose exec php bin/console doctrine:fixtures:load -n
 docker compose exec php bin/console doctrine:migrations:migrate -n --env=test
 docker compose exec php bin/phpunit
+
+# 7. Application web
+cd web
+cp .env.example .env.local
+npm install
+npm run dev
 ```
 
 L'application utilise un utilisateur MySQL dédié (pas root). Les détails, ainsi que la sauvegarde et la restauration, sont dans [docs/exploitation/base-de-donnees.md](docs/exploitation/base-de-donnees.md).
@@ -52,6 +60,7 @@ L'application utilise un utilisateur MySQL dédié (pas root). Les détails, ain
 | Service | URL | Rôle |
 |---|---|---|
 | API (documentation Swagger) | http://localhost:8000/api | Nginx + PHP-FPM 8.4 |
+| Application web | http://localhost:5173 | Serveur de développement Vite |
 | Mailpit | http://localhost:8025 | Capture des emails en local |
 | MySQL 8.4 | `localhost:3307` | Base de données |
 
