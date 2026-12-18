@@ -39,6 +39,8 @@ security:
     access_control:
         - { path: ^/api/login$, roles: PUBLIC_ACCESS }
         - { path: ^/api/users$, methods: [POST], roles: PUBLIC_ACCESS }
+        - { path: ^/api/verify-email$, methods: [GET], roles: PUBLIC_ACCESS }
+        - { path: ^/api/verify-email/resend$, methods: [POST], roles: PUBLIC_ACCESS }
         - { path: ^/api/subcategories, methods: [GET], roles: PUBLIC_ACCESS }
         - { path: ^/api$, methods: [GET], roles: PUBLIC_ACCESS }   # documentation Swagger
         - { path: ^/api/(docs|contexts|\.well-known), methods: [GET], roles: PUBLIC_ACCESS }
