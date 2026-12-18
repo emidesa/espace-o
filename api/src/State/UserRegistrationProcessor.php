@@ -5,7 +5,10 @@ namespace App\State;
 use ApiPlatform\Metadata\Operation;
 use ApiPlatform\State\ProcessorInterface;
 use App\Entity\User;
+use App\Security\EmailVerifier;
+use Psr\Log\LoggerInterface;
 use Symfony\Component\DependencyInjection\Attribute\Autowire;
+use Symfony\Component\Mailer\Exception\TransportExceptionInterface;
 use Symfony\Component\PasswordHasher\Hasher\UserPasswordHasherInterface;
 
 /**
@@ -19,6 +22,8 @@ class UserRegistrationProcessor implements ProcessorInterface
         #[Autowire(service: 'api_platform.doctrine.orm.state.persist_processor')]
         private ProcessorInterface $persistProcessor,
         private UserPasswordHasherInterface $passwordHasher,
+        private EmailVerifier $emailVerifier,
+        private LoggerInterface $logger,
     ) {
     }
 
@@ -29,6 +34,16 @@ class UserRegistrationProcessor implements ProcessorInterface
         $data->eraseCredentials();
         $data->setCguAcceptedAt(new \DateTimeImmutable());
 
-        return $this->persistProcessor->process($data, $operation, $uriVariables, $context);
+        $user = $this->persistProcessor->process($data, $operation, $uriVariables, $context);
+
+        // Après l'enregistrement : l'id existe, il fait partie du lien signé.
+        // Si l'envoi échoue, le compte reste créé : l'utilisateur pourra demander un nouveau lien.
+        try {
+            $this->emailVerifier->sendVerificationEmail($user);
+        } catch (TransportExceptionInterface $exception) {
+            $this->logger->error("Échec de l'envoi de l'email de vérification", ['exception' => $exception]);
+        }
+
+        return $user;
     }
 }

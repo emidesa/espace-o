@@ -1,0 +1,6 @@
+symfonycasts_verify_email:
+    # Durée de validité du lien de vérification, en secondes (24 heures)
+    lifetime: 86400
+    # La signature porte sur le chemin et les paramètres, pas sur le nom de domaine :
+    # le front peut transmettre le lien à l'API sans le casser.
+    sign_without_host: true

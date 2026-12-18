@@ -171,6 +171,12 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface
         return $this->isVerified;
     }
 
+    /** Appelé quand l'utilisateur clique sur un lien de vérification valide */
+    public function markAsVerified(): void
+    {
+        $this->isVerified = true;
+    }
+
     public function isBlocked(): bool
     {
         return $this->isBlocked;
@@ -224,10 +230,18 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface
         return (string) $this->email;
     }
 
-    /** Symfony attend une liste de rôles ; un utilisateur n'en a qu'un. */
+    /**
+     * Symfony attend une liste de rôles ; un utilisateur n'en a qu'un.
+     * ROLE_VERIFIED s'ajoute quand l'email est vérifié : les actions de contribution l'exigent.
+     */
     public function getRoles(): array
     {
-        return [$this->role];
+        $roles = [$this->role];
+        if ($this->isVerified) {
+            $roles[] = 'ROLE_VERIFIED';
+        }
+
+        return $roles;
     }
 
     /** Efface le mot de passe en clair une fois qu'il n'est plus utile. */
