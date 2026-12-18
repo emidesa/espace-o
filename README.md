@@ -29,6 +29,7 @@ cp .env.example .env
 cat > api/.env.local <<EOF
 DATABASE_URL="mysql://espace_o:MOT_DE_PASSE@database:3306/espace_o?serverVersion=8.4&charset=utf8mb4"
 APP_SECRET=$(openssl rand -hex 16)
+JWT_PASSPHRASE=$(openssl rand -hex 32)
 EOF
 
 # 3. Démarrer les conteneurs
@@ -37,16 +38,19 @@ docker compose up -d --build
 # 4. Installer les dépendances PHP
 docker compose exec php composer install
 
-# 5. Base de test : même DATABASE_URL que api/.env.local
-grep '^DATABASE_URL=' api/.env.local > api/.env.test.local
+# 5. Clés JWT (générées dans api/config/jwt/, jamais versionnées)
+docker compose exec php bin/console lexik:jwt:generate-keypair
 
-# 6. Créer le schéma et charger le jeu d'essai, puis lancer les tests
+# 6. Base de test : même DATABASE_URL et même JWT_PASSPHRASE que api/.env.local
+grep -E '^(DATABASE_URL|JWT_PASSPHRASE)=' api/.env.local > api/.env.test.local
+
+# 7. Créer le schéma et charger le jeu d'essai, puis lancer les tests
 docker compose exec php bin/console doctrine:migrations:migrate -n
 docker compose exec php bin/console doctrine:fixtures:load -n
 docker compose exec php bin/console doctrine:migrations:migrate -n --env=test
 docker compose exec php bin/phpunit
 
-# 7. Application web
+# 8. Application web
 cd web
 cp .env.example .env.local
 npm install
