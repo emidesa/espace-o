@@ -3,8 +3,10 @@
 namespace App\Entity;
 
 use ApiPlatform\Metadata\ApiResource;
+use ApiPlatform\Metadata\Get;
 use ApiPlatform\Metadata\Post;
 use App\Repository\UserRepository;
+use App\State\MeProvider;
 use App\State\UserRegistrationProcessor;
 use Doctrine\ORM\Mapping as ORM;
 use Symfony\Bridge\Doctrine\Validator\Constraints\UniqueEntity;
@@ -18,9 +20,14 @@ use Symfony\Component\Validator\Constraints as Assert;
  *
  * POST /api/users : inscription. Le processor hache le mot de passe
  * et fixe les valeurs que le visiteur ne choisit pas (rôle, email non vérifié, date des CGU).
+ * GET /api/me : l'utilisateur connecté.
  */
 #[ApiResource(
-    operations: [new Post(processor: UserRegistrationProcessor::class)],
+    operations: [
+        new Post(processor: UserRegistrationProcessor::class),
+        // Utilisateur connecté ; réservé aux utilisateurs connectés (voir security.yaml)
+        new Get(uriTemplate: '/me', provider: MeProvider::class),
+    ],
     normalizationContext: ['groups' => ['user:read']],
     denormalizationContext: ['groups' => ['user:write']],
 )]
